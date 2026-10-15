@@ -242,7 +242,10 @@ class HabiAccesos extends Controller
                     $row->c = $this->fcCardToWiegand26($fc, $card);
                     $row->o = "ADD";
                     return $row;
-                });
+                })
+                ->keyBy('c')
+                ->sortBy('id')
+                ->values();
             $lastChangeId = DB::table('habiCredCambio')
                 ->whereIn('cod_tema', [$tema . "/9/1", $tema . "/9/2"])
                 ->max('id') ?? 0;

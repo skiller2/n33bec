@@ -28,7 +28,6 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Cache;
 use App\Traits\Libgeneral;
-use stdClass;
 use XBase\Table;
 
 
@@ -71,7 +70,7 @@ class Habilitaciones extends Controller
             $tipo_habilitacion = $query[0]['tipo_habilitacion'];
             $ref_credencial = $query[0]['ref_credencial'];
             if ($tipo_habilitacion != $tipo_habilitacion_bus) {
-                return response(['error' => __('Cód. Tarjeta :COD_CREDENCIAL (:REF_CREDENCIAL) existente en stock con tipo de habilitación distinta a la solicitada',['COD_CREDENCIAL'=>$cod_credencial,'REF_CREDENCIAL'=> $ref_credencial])], Response::HTTP_CONFLICT);
+                return response(['error' => __('Cód. Tarjeta :COD_CREDENCIAL (:REF_CREDENCIAL) existente en stock con tipo de habilitación distinta a la solicitada', ['COD_CREDENCIAL' => $cod_credencial, 'REF_CREDENCIAL' => $ref_credencial])], Response::HTTP_CONFLICT);
             }
         } else
             $cod_credencial = $cod_credencial_bus;
@@ -100,7 +99,7 @@ class Habilitaciones extends Controller
         if (!empty($query[0])) {
             if ($ref_credencial != "")
                 $des_ref_credencial .= ' (' . $ref_credencial . ')';
-            return response(['error' => __("Cód. Tarjeta :COD_CREDENCIAL :DES_REF_CREDENCIAL ya asignada",['COD_CREDENCIAL'=>$cod_credencial,'DES_REF_CREDENCIAL'=> $des_ref_credencial])], Response::HTTP_CONFLICT);
+            return response(['error' => __("Cód. Tarjeta :COD_CREDENCIAL :DES_REF_CREDENCIAL ya asignada", ['COD_CREDENCIAL' => $cod_credencial, 'DES_REF_CREDENCIAL' => $des_ref_credencial])], Response::HTTP_CONFLICT);
         }
         return response(array("ok" => __("Credencial disponible"), "cod_credencial" => $cod_credencial, "ref_credencial" => $ref_credencial), Response::HTTP_ACCEPTED);
     }
@@ -155,14 +154,14 @@ class Habilitaciones extends Controller
                 $ref_credencial = $stock[0]['ref_credencial'];
 
                 if ($ind_hab == 'P' && $stock[0]['tipo_habilitacion'] == 'T') {
-                    return response(['error' => __('Cód. Tarjeta :COD_CREDENCIAL :REF_CREDENCIAL existente en stock con habilitación temporal',['COD_CREDENCIAL'=>$cod_credencial , 'REF_CREDENCIAL'=>$ref_credencial])], Response::HTTP_CONFLICT);
+                    return response(['error' => __('Cód. Tarjeta :COD_CREDENCIAL :REF_CREDENCIAL existente en stock con habilitación temporal', ['COD_CREDENCIAL' => $cod_credencial, 'REF_CREDENCIAL' => $ref_credencial])], Response::HTTP_CONFLICT);
                 }
                 if ($ind_hab == 'T' && $stock[0]['tipo_habilitacion'] == 'P') {
-                    return response(['error' => __('Cód. Tarjeta temporal :COD_CREDENCIAL :REF_CREDENCIAL inexistente en stock',['COD_CREDENCIAL'=>$cod_credencial , 'REF_CREDENCIAL'=>$ref_credencial])], Response::HTTP_CONFLICT);
+                    return response(['error' => __('Cód. Tarjeta temporal :COD_CREDENCIAL :REF_CREDENCIAL inexistente en stock', ['COD_CREDENCIAL' => $cod_credencial, 'REF_CREDENCIAL' => $ref_credencial])], Response::HTTP_CONFLICT);
                 }
                 $stockcred = true;
             } else if ($ind_hab == "T") {
-                return response(['error' => __('Cód. Tarjeta :COD_CREDENCIAL :REF_CREDENCIAL inexistente en stock para habilitación temporal',['COD_CREDENCIAL'=>$cod_credencial , 'REF_CREDENCIAL'=>$ref_credencial])], Response::HTTP_CONFLICT);
+                return response(['error' => __('Cód. Tarjeta :COD_CREDENCIAL :REF_CREDENCIAL inexistente en stock para habilitación temporal', ['COD_CREDENCIAL' => $cod_credencial, 'REF_CREDENCIAL' => $ref_credencial])], Response::HTTP_CONFLICT);
             }
 
             $query = HabiCredPersona::select(
@@ -190,7 +189,7 @@ class Habilitaciones extends Controller
                 $des_error = $cod_credencial;
                 if ($ref_credencial != "")
                     $des_error .= ' (' . $ref_credencial . ')';
-                return response(['error' => __('Cód. Tarjeta :DES_ERROR ya asignada',['DES_ERROR'=>$des_error])], Response::HTTP_CONFLICT);
+                return response(['error' => __('Cód. Tarjeta :DES_ERROR ya asignada', ['DES_ERROR' => $des_error])], Response::HTTP_CONFLICT);
 
 
                 $row = $query[0];
@@ -213,11 +212,24 @@ class Habilitaciones extends Controller
             }
 
             return array(
-                "cod_credencial" => $cod_credencial, "cod_persona_contacto" => $cod_persona_contacto, "des_persona_contacto" => $des_persona_contacto,
-                "ref_credencial" => $ref_credencial, "tipo_credencial" => $tipo_credencial, "tipo_habilitacion" => $tipo_habilitacion, "ind_movimiento" => $ind_movimiento,
-                "stm_habilitacion" => $stm_habilitacion, "cod_esquema_acceso" => $cod_esquema_acceso, "stm_habilitacion_desde" => $stm_habilitacion_desde,
-                "stm_habilitacion_hasta" => $stm_habilitacion_hasta, "sectoresSel" => $vaSectores, "cod_persona" => $cod_persona, "cod_grupo" => $cod_grupo,
-                "cod_ou_contacto" => $cod_ou_contacto, "stockcred" => $stockcred, "obs_habilitacion" => $obs_habilitacion, "obs_ult_habilitacion" => $obs_ult_habilitacion
+                "cod_credencial" => $cod_credencial,
+                "cod_persona_contacto" => $cod_persona_contacto,
+                "des_persona_contacto" => $des_persona_contacto,
+                "ref_credencial" => $ref_credencial,
+                "tipo_credencial" => $tipo_credencial,
+                "tipo_habilitacion" => $tipo_habilitacion,
+                "ind_movimiento" => $ind_movimiento,
+                "stm_habilitacion" => $stm_habilitacion,
+                "cod_esquema_acceso" => $cod_esquema_acceso,
+                "stm_habilitacion_desde" => $stm_habilitacion_desde,
+                "stm_habilitacion_hasta" => $stm_habilitacion_hasta,
+                "sectoresSel" => $vaSectores,
+                "cod_persona" => $cod_persona,
+                "cod_grupo" => $cod_grupo,
+                "cod_ou_contacto" => $cod_ou_contacto,
+                "stockcred" => $stockcred,
+                "obs_habilitacion" => $obs_habilitacion,
+                "obs_ult_habilitacion" => $obs_ult_habilitacion
             );
         } else if ($campo == "cod_persona") {
             $datosPersona = array();
@@ -230,16 +242,20 @@ class Habilitaciones extends Controller
                 ->where('maesPersonas.cod_persona', '=', $cod_persona)
                 ->get();
             if (empty($query[0])) {
-                return response(array("error" => __("Persona no localizada :COD_PERSONA",['COD_PERSONA'=>$cod_persona])), Response::HTTP_NOT_FOUND);
+                return response(array("error" => __("Persona no localizada :COD_PERSONA", ['COD_PERSONA' => $cod_persona])), Response::HTTP_NOT_FOUND);
             }
             $row = $query[0];
             $datosPersona = array(
-                "ape_persona" => $row['ape_persona'], "nom_persona" => $row['nom_persona'],
-                "cod_tipo_doc" => $row['cod_tipo_doc'], "nro_documento" => $row['nro_documento'],
+                "ape_persona" => $row['ape_persona'],
+                "nom_persona" => $row['nom_persona'],
+                "cod_tipo_doc" => $row['cod_tipo_doc'],
+                "nro_documento" => $row['nro_documento'],
                 "des_persona" => $row['ape_persona'] . " " . $row['nom_persona'],
                 "documento" => $row['cod_tipo_doc'] . " " . $row['nro_documento'],
-                "cod_sexo" => $row['cod_sexo'], "email" => $row['email'],
-                "obs_visitas" => $row['obs_visitas'], "obs_habilitacion" => $row['obs_ult_habilitacion'],
+                "cod_sexo" => $row['cod_sexo'],
+                "email" => $row['email'],
+                "obs_visitas" => $row['obs_visitas'],
+                "obs_habilitacion" => $row['obs_ult_habilitacion'],
                 "obs_ult_habilitacion" => $row['obs_ult_habilitacion']
             );
 
@@ -248,7 +264,7 @@ class Habilitaciones extends Controller
                 $vacredenciales[] = $cred['cod_credencial'];
             }
             if (!empty($vacredenciales)) {
-                $vccredenciales = __("La persona posee credenciales para devolver :credenciales",['credenciales'=>implode(", ", $vacredenciales)]);
+                $vccredenciales = __("La persona posee credenciales para devolver :credenciales", ['credenciales' => implode(", ", $vacredenciales)]);
             }
 
 
@@ -298,7 +314,7 @@ class Habilitaciones extends Controller
         $tablaOrden = self::getTabla($fieldName);
         //DB::enableQueryLog();
         $tabla = "";
-        $query = HabiCredPersona::select('habiCredPersona.cod_credencial', 'habiCredPersona.cod_persona', 'habiCredPersona.tipo_credencial', 'habiCredPersona.tipo_habilitacion', 'habiCredPersona.cod_ou_emisora', 'habiCredPersona.cod_persona_contacto', 'habiCredPersona.cod_ou_hab', 'habiCredPersona.tipo_habilitacion', 'habiCredGrupo.cod_grupo', 'confGrupoCred.des_grupo', 'maesUnidadesOrganiz.nom_ou', 'maesPersonas.nro_documento', 'maesPersonas.nom_persona', 'maesPersonas.ape_persona', 'vwCredSectores.nom_sector','habiCredPersona.cod_esquema_acceso', 'habiCredPersona.stm_habilitacion_desde', 'habiCredPersona.stm_habilitacion_hasta')
+        $query = HabiCredPersona::select('habiCredPersona.cod_credencial', 'habiCredPersona.cod_persona', 'habiCredPersona.tipo_credencial', 'habiCredPersona.tipo_habilitacion', 'habiCredPersona.cod_ou_emisora', 'habiCredPersona.cod_persona_contacto', 'habiCredPersona.cod_ou_hab', 'habiCredPersona.tipo_habilitacion', 'habiCredGrupo.cod_grupo', 'confGrupoCred.des_grupo', 'maesUnidadesOrganiz.nom_ou', 'maesPersonas.nro_documento', 'maesPersonas.nom_persona', 'maesPersonas.ape_persona', 'vwCredSectores.nom_sector', 'habiCredPersona.cod_esquema_acceso', 'habiCredPersona.stm_habilitacion_desde', 'habiCredPersona.stm_habilitacion_hasta')
             ->leftjoin('habiCredGrupo', 'habiCredGrupo.cod_credencial', '=', 'habiCredPersona.cod_credencial')
             ->leftjoin('confGrupoCred', 'confGrupoCred.cod_grupo', '=', 'habiCredGrupo.cod_grupo')
             ->leftjoin('vwCredSectores', 'vwCredSectores.cod_credencial', '=', 'habiCredPersona.cod_credencial')
@@ -338,7 +354,7 @@ class Habilitaciones extends Controller
             }
         }
         $query->where("habiCredPersona.cod_ou_emisora", $cod_ou);
-//            ->groupBy('habiCredPersona.cod_credencial', 'habiCredPersona.cod_ou_emisora', 'habiCredPersona.cod_persona_contacto', 'habiCredPersona.cod_ou_hab', 'habiCredPersona.cod_persona', 'habiCredPersona.tipo_habilitacion', 'habiCredPersona.tipo_credencial', 'habiCredGrupo.cod_grupo', 'confGrupoCred.des_grupo', 'maesPersonas.nro_documento', 'maesPersonas.nom_persona', 'maesPersonas.ape_persona', 'habiCredPersona.cod_esquema_acceso', 'habiCredPersona.stm_habilitacion_desde', 'habiCredPersona.stm_habilitacion_hasta', 'maesUnidadesOrganiz.nom_ou', 'maesAliasCred.ref_credencial');
+        //            ->groupBy('habiCredPersona.cod_credencial', 'habiCredPersona.cod_ou_emisora', 'habiCredPersona.cod_persona_contacto', 'habiCredPersona.cod_ou_hab', 'habiCredPersona.cod_persona', 'habiCredPersona.tipo_habilitacion', 'habiCredPersona.tipo_credencial', 'habiCredGrupo.cod_grupo', 'confGrupoCred.des_grupo', 'maesPersonas.nro_documento', 'maesPersonas.nom_persona', 'maesPersonas.ape_persona', 'habiCredPersona.cod_esquema_acceso', 'habiCredPersona.stm_habilitacion_desde', 'habiCredPersona.stm_habilitacion_hasta', 'maesUnidadesOrganiz.nom_ou', 'maesAliasCred.ref_credencial');
 
         $query->orderBy($tablaOrden . $fieldName, $order);
 
@@ -350,26 +366,26 @@ class Habilitaciones extends Controller
             return $vvrespuesta;
         } else {
 
-switch ($export) {
-    case "csv":
-        $extension = 'csv';
-        $writer = new CSVWriter();
-        break;
+            switch ($export) {
+                case "csv":
+                    $extension = 'csv';
+                    $writer = new CSVWriter();
+                    break;
 
-    case "ods":
-        $extension = 'ods';
-        $writer = new ODSWriter();
-        break;
+                case "ods":
+                    $extension = 'ods';
+                    $writer = new ODSWriter();
+                    break;
 
-    case "xls":
-    case "xlsx":
-    default:
-        $extension = 'xlsx';
-        $writer = new XLSXWriter();
-        break;
-}
-            $fileName = __("Habilitaciones_Permanentes.:TYPEEXP",['TYPEEXP'=>$typeExp]);
-            
+                case "xls":
+                case "xlsx":
+                default:
+                    $extension = 'xlsx';
+                    $writer = new XLSXWriter();
+                    break;
+            }
+            $fileName = __("Habilitaciones_Permanentes.:TYPEEXP", ['TYPEEXP' => $extension]);
+
             $writer->openToBrowser($fileName); // stream data directly to the browser
             $timezoneGMT = new DateTimeZone('GMT');
             $timezoneApp = new DateTimeZone(ConfigParametro::get('TIMEZONE_INFORME', false));
@@ -393,11 +409,11 @@ switch ($export) {
                 }
                 $rows = [];
 
-foreach ($arExport as $row) {
-    $rows[] = Row::fromValues(array_values($row));
-}
+                foreach ($arExport as $row) {
+                    $rows[] = Row::fromValues(array_values($row));
+                }
 
-$writer->addRows($rows);
+                $writer->addRows($rows);
                 unset($arExport);
             });
             $writer->close();
@@ -455,25 +471,25 @@ $writer->addRows($rows);
                 $columnDefs[] = array("prop" => "stm_habilitacion_hasta", "name" => __("Fecha Hasta"));
                 break;
             default:
-                $columnDefs[] = array("field" => "cod_credencial", "displayName"=> __("Cód. Tarjeta"), "cellFilter" => "ftTarjeta");
-                $columnDefs[] = array("field" => "ref_credencial", "displayName"=> __("Ref. Tarjeta"));
-                $columnDefs[] = array("field" => "nom_ou", "displayName"=> __("Organización"));
-                $columnDefs[] = array("field" => "cod_ou", "displayName"=> __("Codigo Organización"), "visible" => false);
-                $columnDefs[] = array("field" => "nom_sector", "displayName"=> __("Sectores"));
-                $columnDefs[] = array("field" => "nro_documento", "displayName"=> __("DNI"));
-                $columnDefs[] = array("field" => "ape_persona", "displayName"=> __("Apellido"));
-                $columnDefs[] = array("field" => "nom_persona", "displayName"=> __("Nombre"));
-                $columnDefs[] = array("field" => "stm_habilitacion_desde", "displayName"=> __("Fecha Desde"), "type" => "date", "cellFilter" => "ftDateTime");
-                $columnDefs[] = array("field" => "stm_habilitacion_hasta", "displayName"=> __("Fecha Hasta"), "type" => "date", "cellFilter" => "ftDateTime");
+                $columnDefs[] = array("field" => "cod_credencial", "displayName" => __("Cód. Tarjeta"), "cellFilter" => "ftTarjeta");
+                $columnDefs[] = array("field" => "ref_credencial", "displayName" => __("Ref. Tarjeta"));
+                $columnDefs[] = array("field" => "nom_ou", "displayName" => __("Organización"));
+                $columnDefs[] = array("field" => "cod_ou", "displayName" => __("Codigo Organización"), "visible" => false);
+                $columnDefs[] = array("field" => "nom_sector", "displayName" => __("Sectores"));
+                $columnDefs[] = array("field" => "nro_documento", "displayName" => __("DNI"));
+                $columnDefs[] = array("field" => "ape_persona", "displayName" => __("Apellido"));
+                $columnDefs[] = array("field" => "nom_persona", "displayName" => __("Nombre"));
+                $columnDefs[] = array("field" => "stm_habilitacion_desde", "displayName" => __("Fecha Desde"), "type" => "date", "cellFilter" => "ftDateTime");
+                $columnDefs[] = array("field" => "stm_habilitacion_hasta", "displayName" => __("Fecha Hasta"), "type" => "date", "cellFilter" => "ftDateTime");
         }
         $columnKeys = ['cod_credencial', 'cod_ou'];
 
-        $filtros[] = array('id' => 'cod_credencial', 'name'=> __("Cód. Tarjeta"));
-        $filtros[] = array('id' => 'ref_credencial', 'name'=> __("Ref. Tarjeta"));
-        $filtros[] = array('id' => 'nom_ou', 'name'=> __("Organización"));
-        $filtros[] = array('id' => 'nom_sector', 'name'=> __("Sectores"));
-        $filtros[] = array('id' => 'nro_documento', 'name'=> __("Nro. Documento"));
-        $filtros[] = array('id' => 'des_persona', 'name'=> __("Apellido y Nombre"));
+        $filtros[] = array('id' => 'cod_credencial', 'name' => __("Cód. Tarjeta"));
+        $filtros[] = array('id' => 'ref_credencial', 'name' => __("Ref. Tarjeta"));
+        $filtros[] = array('id' => 'nom_ou', 'name' => __("Organización"));
+        $filtros[] = array('id' => 'nom_sector', 'name' => __("Sectores"));
+        $filtros[] = array('id' => 'nro_documento', 'name' => __("Nro. Documento"));
+        $filtros[] = array('id' => 'des_persona', 'name' => __("Apellido y Nombre"));
 
         $rango['desde'] = array('id' => 'stm_habilitacion_desde', 'tipo' => 'datetime');
         $rango['hasta'] = array('id' => 'stm_habilitacion_hasta', 'tipo' => 'datetime');
@@ -562,10 +578,20 @@ $writer->addRows($rows);
             }
         }
         return array(
-            "cod_credencial" => $cod_credencial, "cod_credencial_nueva" => $cod_credencial, "cod_persona_contacto" => $cod_persona_contacto, "des_persona_contacto" => $des_persona_contacto,
-            "tipo_credencial" => $tipo_credencial, "tipo_habilitacion" => $tipo_habilitacion, "obs_habilitacion" => $obs_habilitacion,
-            "cod_esquema_acceso" => $cod_esquema_acceso, "stm_habilitacion_desde" => $stm_habilitacion_desde, "stm_habilitacion_hasta" => $stm_habilitacion_hasta,
-            "sectoresSel" => $vaSectores, "cod_persona" => $cod_persona, "cod_grupo" => $cod_grupo, "cod_ou_contacto" => $cod_ou_contacto
+            "cod_credencial" => $cod_credencial,
+            "cod_credencial_nueva" => $cod_credencial,
+            "cod_persona_contacto" => $cod_persona_contacto,
+            "des_persona_contacto" => $des_persona_contacto,
+            "tipo_credencial" => $tipo_credencial,
+            "tipo_habilitacion" => $tipo_habilitacion,
+            "obs_habilitacion" => $obs_habilitacion,
+            "cod_esquema_acceso" => $cod_esquema_acceso,
+            "stm_habilitacion_desde" => $stm_habilitacion_desde,
+            "stm_habilitacion_hasta" => $stm_habilitacion_hasta,
+            "sectoresSel" => $vaSectores,
+            "cod_persona" => $cod_persona,
+            "cod_grupo" => $cod_grupo,
+            "cod_ou_contacto" => $cod_ou_contacto
         );
     }
 
@@ -684,7 +710,8 @@ $writer->addRows($rows);
             $vvrespuesta = $this->frecambioTarjeta($cod_credencial_nueva, $cod_credencial);
             if ($vvrespuesta->status() == '200')
                 $cod_credencial = $cod_credencial_nueva;
-            else return $vvrespuesta;
+            else
+                return $vvrespuesta;
         }
 
         $stockcred = Credencial::select('tipo_habilitacion', 'ref_credencial')->where('cod_credencial', $cod_credencial)->first();
@@ -699,7 +726,7 @@ $writer->addRows($rows);
             $fec_habilitacion_hasta = $esq['fec_habilitacion_hasta'];
             $stm_actual = Carbon::now()->format('Y-m-d H:i:s');
             if ($fec_habilitacion_hasta < $stm_actual && (int) $fec_habilitacion_hasta != 0) {
-                return response(['error' => __("Esquema habilitado hasta :FEC_HABILITACION_HASTA",['FEC_HABILITACION_HASTA'=>$fec_habilitacion_hasta])], Response::HTTP_CONFLICT);
+                return response(['error' => __("Esquema habilitado hasta :FEC_HABILITACION_HASTA", ['FEC_HABILITACION_HASTA' => $fec_habilitacion_hasta])], Response::HTTP_CONFLICT);
             }
         }
 
@@ -707,7 +734,7 @@ $writer->addRows($rows);
 
             $stockcred = Credencial::select('tipo_habilitacion')->where('cod_credencial', $cod_credencial)->first();
             if (!$stockcred) {
-                return response(['error'=> __("Tarjeta inexistente en Stock Tarjetas")], Response::HTTP_CONFLICT);
+                return response(['error' => __("Tarjeta inexistente en Stock Tarjetas")], Response::HTTP_CONFLICT);
             } else if ($stockcred['tipo_habilitacion'] != "T") {
                 return response(['error' => __("La tarjeta ingresada debe ser de tipo Temporal/Visita")], Response::HTTP_CONFLICT);
             }
@@ -751,7 +778,7 @@ $writer->addRows($rows);
         }
 
         if ($persona->ind_bloqueo == "1") {
-            return response(['error' => __('DNI bloqueado. Motivo :DES_MOTIVO_BLOQUEO',['DES_MOTIVO_BLOQUEO'=>$persona->des_motivo_bloqueo]) ], Response::HTTP_CONFLICT);
+            return response(['error' => __('DNI bloqueado. Motivo :DES_MOTIVO_BLOQUEO', ['DES_MOTIVO_BLOQUEO' => $persona->des_motivo_bloqueo])], Response::HTTP_CONFLICT);
         }
 
         $persona->nom_persona = $nom_persona;
@@ -896,7 +923,7 @@ $writer->addRows($rows);
         $acceso->stm_habilitacion_hasta = $stm_habilitacion_hasta;
         $acceso->save();
 
-        HabiAccesos::syncSnapshot($cod_credencial, array_keys($json_temas));        
+        HabiAccesos::syncSnapshot($cod_credencial, array_keys($json_temas));
         MoviPersConCred::where('cod_credencial', $cod_credencial)->orWhere('cod_persona', $cod_persona)->delete();
 
         DB::commit();
@@ -905,7 +932,7 @@ $writer->addRows($rows);
 
 
         if ($tipo_habilitacion == "P" && array_search("842383073332", $sectoresSel) !== false) {
-            $request->replace(['cod_credencial' => $cod_credencial, 'ape_persona'=> $ape_persona, 'nom_persona'=>$nom_persona, 'nro_documento'=>$nro_documento, 'cod_tipo_doc'=>$cod_tipo_doc, 'cod_sexo'=>$cod_sexo, 'email'=>$email]);
+            $request->replace(['cod_credencial' => $cod_credencial, 'ape_persona' => $ape_persona, 'nom_persona' => $nom_persona, 'nro_documento' => $nro_documento, 'cod_tipo_doc' => $cod_tipo_doc, 'cod_sexo' => $cod_sexo, 'email' => $email]);
             $retres = $this->sendHabtoMain($request);
             $status = $retres->status();
             if ($status == Response::HTTP_CONFLICT || $status == Response::HTTP_GONE) {
@@ -913,7 +940,7 @@ $writer->addRows($rows);
             }
         }
 
-        return response(['ok' => __('La tarjeta :COD_CREDENCIAL fue asignada a la persona :COD_PERSONA',['COD_CREDENCIAL'=>$cod_credencial,'COD_PERSONA'=>$cod_persona]) ], Response::HTTP_OK);
+        return response(['ok' => __('La tarjeta :COD_CREDENCIAL fue asignada a la persona :COD_PERSONA', ['COD_CREDENCIAL' => $cod_credencial, 'COD_PERSONA' => $cod_persona])], Response::HTTP_OK);
     }
 
     /**
@@ -928,7 +955,7 @@ $writer->addRows($rows);
         $temas = ConfigParametro::getTemas("LECTOR");
         $vaTemas = array();
 
-        $cod_credencial =  preg_replace('/\D/', '', $request->input('cod_credencial'));
+        $cod_credencial = preg_replace('/\D/', '', $request->input('cod_credencial'));
         $cod_credencial_nueva = preg_replace('/\D/', '', $request->input('cod_credencial_nueva'));
         $cod_persona = $request->input('cod_persona');
         $cod_ou = $request->input('cod_ou');
@@ -959,11 +986,11 @@ $writer->addRows($rows);
             'cod_esquema_acceso' => 'required',
             'sectoresSel' => 'required'
         ], [
-            'cod_credencial.required'=> __("Debe ingresar Cód. Tarjeta"),
-            'cod_ou.required'=> __("Debe seleccionar Organización"),
-            'tipo_habilitacion.required'=> __("Debe seleccionar Tipo Habilitación"),
-            'cod_esquema_acceso.required'=> __("Debe seleccionar Esquema de Acceso"),
-            'sectoresSel.required'=> __("Debe seleccionar Sectores")
+            'cod_credencial.required' => __("Debe ingresar Cód. Tarjeta"),
+            'cod_ou.required' => __("Debe seleccionar Organización"),
+            'tipo_habilitacion.required' => __("Debe seleccionar Tipo Habilitación"),
+            'cod_esquema_acceso.required' => __("Debe seleccionar Esquema de Acceso"),
+            'sectoresSel.required' => __("Debe seleccionar Sectores")
         ]);
         if (!$cod_ou_contacto)
             return response(['error' => __("Debe ingresar una Organización")], Response::HTTP_CONFLICT);
@@ -977,14 +1004,14 @@ $writer->addRows($rows);
         $fec_otorgamiento_af = $request->input('fec_otorgamiento_af');
 
         if ($img_apto_fisico && !$fec_otorgamiento_af) {
-            return response(['error'=> __("Debe ingresar Fecha Otorgamiento Apto Físico")], Response::HTTP_CONFLICT);
+            return response(['error' => __("Debe ingresar Fecha Otorgamiento Apto Físico")], Response::HTTP_CONFLICT);
         }
 
         $stockcred = Credencial::select('tipo_habilitacion', 'ref_credencial')->where('cod_credencial', $cod_credencial)->first();
         if ($stockcred) {
             $ref_credencial = $stockcred['ref_credencial'];
             if ($stockcred['tipo_habilitacion'] != $tipo_habilitacion)
-                return response(['error'=> __("Tarjeta en stock con tipo de habilitación distinta a la seleccionada")], Response::HTTP_CONFLICT);
+                return response(['error' => __("Tarjeta en stock con tipo de habilitación distinta a la seleccionada")], Response::HTTP_CONFLICT);
         }
 
         $esq = Esquema::select()->where('cod_esquema_acceso', $cod_esquema_acceso)->first();
@@ -992,7 +1019,7 @@ $writer->addRows($rows);
             $fec_habilitacion_hasta = $esq['fec_habilitacion_hasta'];
             $stm_actual = Carbon::now()->format('Y-m-d H:i:s');
             if ($fec_habilitacion_hasta < $stm_actual && (int) $fec_habilitacion_hasta != 0) {
-                return response(['error'=> __("Esquema habilitado hasta :FEC_HABILITACION_HASTA",['FEC_HABILITACION_HASTA'=>$fec_habilitacion_hasta])], Response::HTTP_CONFLICT);
+                return response(['error' => __("Esquema habilitado hasta :FEC_HABILITACION_HASTA", ['FEC_HABILITACION_HASTA' => $fec_habilitacion_hasta])], Response::HTTP_CONFLICT);
             }
         }
 
@@ -1000,15 +1027,15 @@ $writer->addRows($rows);
 
             $stockcred = Credencial::select('tipo_habilitacion')->where('cod_credencial', $cod_credencial)->first();
             if (!$stockcred) {
-                return response(['error'=> __("Tarjeta inexistente en Stock Tarjetas")], Response::HTTP_CONFLICT);
+                return response(['error' => __("Tarjeta inexistente en Stock Tarjetas")], Response::HTTP_CONFLICT);
             } else if ($stockcred['tipo_habilitacion'] != "T") {
-                return response(['error'=> __("La tarjeta ingresada debe ser de tipo Temporal/Visita")], Response::HTTP_CONFLICT);
+                return response(['error' => __("La tarjeta ingresada debe ser de tipo Temporal/Visita")], Response::HTTP_CONFLICT);
             }
 
             $tipo_credencial = "RFID";
             $cod_persona_contacto = $request->input('cod_persona_contacto');
             if (!$cod_persona_contacto)
-                return response(['error'=> __("Debe ingresar Persona Contacto")], Response::HTTP_CONFLICT);
+                return response(['error' => __("Debe ingresar Persona Contacto")], Response::HTTP_CONFLICT);
 
             $valida_nrodoc_visitas_unico = ConfigParametro::get('VALIDA_NRODOC_VISITAS_UNICO', false);
             if ($valida_nrodoc_visitas_unico) {
@@ -1018,7 +1045,7 @@ $writer->addRows($rows);
                     ->where('maesPersonas.nro_documento', $request->input('nro_documento'))->first();
 
                 if ($existe) {
-                    return response(['error'=> __("Ya existe una habilitación temporal con el número de DNI indicado")], Response::HTTP_CONFLICT);
+                    return response(['error' => __("Ya existe una habilitación temporal con el número de DNI indicado")], Response::HTTP_CONFLICT);
                 }
             }
         } else {
@@ -1044,7 +1071,7 @@ $writer->addRows($rows);
         }
 
         if ($persona->ind_bloqueo == "1") {
-            return response(['error'=> __("DNI bloqueado. Motivo :DES_MOTIVO_BLOQUEO",['DES_MOTIVO_BLOQUEO'=> $persona->des_motivo_bloqueo])], Response::HTTP_CONFLICT);
+            return response(['error' => __("DNI bloqueado. Motivo :DES_MOTIVO_BLOQUEO", ['DES_MOTIVO_BLOQUEO' => $persona->des_motivo_bloqueo])], Response::HTTP_CONFLICT);
         }
 
         $persona->nom_persona = $nom_persona;
@@ -1188,7 +1215,7 @@ $writer->addRows($rows);
         Cache::forever("HabiAccesoLastUpdate", Carbon::now()->format('Y-m-d H:i:s'));
 
 
-        return response(['ok' => __('La tarjeta :COD_CREDENCIAL fue asignada a la persona :COD_PERSONA',['COD_CREDENCIAL'=>$cod_credencial,'COD_PERSONA'=>$cod_persona])], Response::HTTP_OK);
+        return response(['ok' => __('La tarjeta :COD_CREDENCIAL fue asignada a la persona :COD_PERSONA', ['COD_CREDENCIAL' => $cod_credencial, 'COD_PERSONA' => $cod_persona])], Response::HTTP_OK);
     }
 
     /**
@@ -1198,7 +1225,7 @@ $writer->addRows($rows);
     {
         $habilitacion_persona = HabiCredPersona::find($cod_credencial_nueva);
         if ($habilitacion_persona)
-            return response(['error' => __('La tarjeta :COD_CREDENCIAL_NUEVA corresponde a otra persona',['COD_CREDENCIAL_NUEVA'=>$cod_credencial_nueva])], Response::HTTP_CONFLICT);
+            return response(['error' => __('La tarjeta :COD_CREDENCIAL_NUEVA corresponde a otra persona', ['COD_CREDENCIAL_NUEVA' => $cod_credencial_nueva])], Response::HTTP_CONFLICT);
 
         $habiCredPersona = HabiCredPersona::find($cod_credencial);
         if ($habiCredPersona) {
@@ -1214,7 +1241,7 @@ $writer->addRows($rows);
 
         HabiAccesos::delCredencialAcceso(array($cod_credencial));
 
-        return response(['ok'=> __("Cód. Tarjeta reasignado :COD_CREDENCIAL_NUEVA",['COD_CREDENCIAL_NUEVA'=>$cod_credencial_nueva]) . $cod_credencial_nueva], Response::HTTP_OK);
+        return response(['ok' => __("Cód. Tarjeta reasignado :COD_CREDENCIAL_NUEVA", ['COD_CREDENCIAL_NUEVA' => $cod_credencial_nueva]) . $cod_credencial_nueva], Response::HTTP_OK);
     }
 
     /**
@@ -1235,11 +1262,12 @@ $writer->addRows($rows);
         try {
             HabiCredGrupo::where('cod_credencial', $cod_credencial)->delete();
         } catch (Exception $e) {
-        };
+        }
+        ;
 
         Cache::forever("HabiAccesoLastUpdate", Carbon::now()->format('Y-m-d H:i:s'));
 
-        return response(['ok' => __('Se eliminó satisfactoriamente la tarjeta :COD_CREDENCIAL',['COD_CREDENCIAL'=>$cod_credencial])], Response::HTTP_OK);
+        return response(['ok' => __('Se eliminó satisfactoriamente la tarjeta :COD_CREDENCIAL', ['COD_CREDENCIAL' => $cod_credencial])], Response::HTTP_OK);
     }
 
     public function upload()
@@ -1249,19 +1277,19 @@ $writer->addRows($rows);
         $filePath = storage_path('files'); //crear carpeta file
         if (!is_dir($filePath)) {
             if (!mkdir($filePath, 0777, true)) {
-                return response(['error'=> __("No se pudo adjuntar archivo")], Response::HTTP_CONFLICT);
+                return response(['error' => __("No se pudo adjuntar archivo")], Response::HTTP_CONFLICT);
             }
         }
 
         if (empty($_FILES['file'])) {
-            return response(['error'=> __("No se pudo adjuntar archivo")], Response::HTTP_CONFLICT);
+            return response(['error' => __("No se pudo adjuntar archivo")], Response::HTTP_CONFLICT);
         }
 
         $import_hash = hash_file("sha256", $_FILES['file']['tmp_name']);
         $destination = $filePath . DIRECTORY_SEPARATOR . $import_hash;
         move_uploaded_file($_FILES['file']['tmp_name'], $destination);
 
-        return response(['ok'=> __("Se importó satisfactoriamente el archivo"), 'import_hash' => $import_hash], Response::HTTP_OK);
+        return response(['ok' => __("Se importó satisfactoriamente el archivo"), 'import_hash' => $import_hash], Response::HTTP_OK);
     }
 
     public function getSexo($sexo)
@@ -1305,10 +1333,10 @@ $writer->addRows($rows);
         $filetoImport = $filePath . "/" . $import_hash;
 
         if ($import_hash == "")
-            return response(['error'=> __("No se seleccionó archivo")], Response::HTTP_CONFLICT);
+            return response(['error' => __("No se seleccionó archivo")], Response::HTTP_CONFLICT);
 
         if (!file_exists($filetoImport)) {
-            return response(['error'=> __("No se pudo adjuntar archivo")], Response::HTTP_CONFLICT);
+            return response(['error' => __("No se pudo adjuntar archivo")], Response::HTTP_CONFLICT);
         }
 
         $nro_documento_contador = Persona::max('nro_documento');
@@ -1337,7 +1365,7 @@ $writer->addRows($rows);
         while ($record = $table->nextRecord()) {
             $apenom = mb_convert_encoding($record->nombre, "UTF-8");
             $strpos = strpos($apenom, ',');
-            $ape_persona =  trim(substr($apenom, 0, $strpos));
+            $ape_persona = trim(substr($apenom, 0, $strpos));
             $nom_persona = trim(substr($apenom, $strpos + 1));
             $cod_sexo = $this->getSexo($record->sexo);
             $cod_tipo_doc = $this->getTipoDoc($record->tipo);
@@ -1374,7 +1402,7 @@ $writer->addRows($rows);
 
         //        return response(['error'=> __("Debug :TIPO_CREDENCIAL",['TIPO_CREDENCIAL'=>$tipo_credencial]) ], Response::HTTP_CONFLICT);
 
-        return response(['ok'=> __("Se importó satisfactoriamente el archivo")], Response::HTTP_OK);
+        return response(['ok' => __("Se importó satisfactoriamente el archivo")], Response::HTTP_OK);
     }
 
     public function storeOU(Request $request)
@@ -1397,7 +1425,7 @@ $writer->addRows($rows);
 
         $habilitacion_persona = HabiCredPersona::find($cod_credencial);
         if ($habilitacion_persona) {
-            return response(['ok'=> __("Credencial ya habilitada")], Response::HTTP_OK);
+            return response(['ok' => __("Credencial ya habilitada")], Response::HTTP_OK);
         }
 
         $existe = Persona::select('maesPersonas.cod_persona', 'maesPersonas.nom_persona', 'maesPersonas.ape_persona', 'maesPersonas.cod_sexo', 'maesPersonas.email')
