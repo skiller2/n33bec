@@ -33,7 +33,7 @@ class Imagenes extends Controller {
             case "runEvent":
             case "getTemas":
             case "detalle":
-                return "ab_config";
+                return "";
             default:
                 return "";
         }

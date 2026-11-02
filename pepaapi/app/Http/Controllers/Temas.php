@@ -298,14 +298,22 @@ class Temas extends Controller
      * @param  int  $id
      * @return Response
      */
-    public function detalle($cod_tema)
+    public function detalle(string $cod_tema)
     {
         $clave = json_decode(base64_decode($cod_tema), true);
 
         $cod_tema = $clave[0][0];
 
         $tema = Tema::find($cod_tema);
+
         $tema['cod_tema_key'] = $cod_tema;
+
+        if (isset($tema['json_parametros']) &&
+            is_array($tema['json_parametros']) &&
+            count($tema['json_parametros']) === 0) {
+            $tema['json_parametros']=new \stdClass();;
+        }
+
         return $tema;
     }
 
@@ -784,7 +792,7 @@ class Temas extends Controller
     }
 
 
-    public function getTemaDetalle($cod_tema) ///api/v1/displaysucesos/temadetalle/
+    public function getTemaDetalle(string $cod_tema) ///api/v1/displaysucesos/temadetalle/
     {
         $cod_tema = base64_decode($cod_tema);
         $stm_evento = "";

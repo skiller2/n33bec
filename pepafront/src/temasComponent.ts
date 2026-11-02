@@ -9,8 +9,8 @@ const temasComponent =
     bindings: {
     },
     controllerAs: "temas",
-    controller: ['localData', 'datosBack', '$state', '$timeout', 'globalData', 'iconsLibSvc','$translate',
-        function (localData, datosBack, $state, $timeout, globalData, iconsLibSvc,$translate) {
+    controller: ['localData', 'datosBack', '$state', '$timeout', 'globalData', 'iconsLibSvc', '$translate',
+        function (localData, datosBack, $state, $timeout, globalData, iconsLibSvc, $translate) {
 
             const vm = this;
             vm.form_title = $translate.instant('Componentes');
@@ -36,17 +36,17 @@ const temasComponent =
 
             });
 */
-            globalData.getSectoresTree(false, false).then(function (resultado) {
+            globalData.getSectoresTree(false, false).then(function (resultado:any) {
                 vm.sectoresList = resultado;
             });
 
-            globalData.getClases(false, false).then(function (resultado) {
+            globalData.getClases(false, false).then(function (resultado:any) {
                 vm.clasesList = resultado;
             });
 
 
 
-            vm.uiOnParamsChanged = function (newParams) {
+            vm.uiOnParamsChanged = function (newParams: any) {
                 switch (newParams.action) {
                     case 'lista':
                         vm.active = 0;
@@ -84,14 +84,14 @@ const temasComponent =
                         break;
                     case 'comunicacion':
                         vm.active = 4;
-                        datosBack.getData('temas/getTemas/', false, false).then(function (resultado) {
+                        datosBack.getData('temas/getTemas/', false, false).then(function (resultado:any) {
                             vm.listaTemas = resultado;
                         });
 
                         break;
                     case 'temas_eventos':
                         vm.active = 5;
-                        datosBack.getData('temas/getTemas/', false, false).then(function (resultado) {
+                        datosBack.getData('temas/getTemas/', false, false).then(function (resultado:any) {
                             vm.listaTemas = resultado;
                         });
 
@@ -152,7 +152,7 @@ const temasComponent =
 
 
             // show modal form
-            vm.toggle = function (action) {
+            vm.toggle = function (action: string) {
                 vm.tema = {};
                 vm.action = action;
                 const dtkey = vm.grilla.getdtKey();
@@ -189,7 +189,8 @@ const temasComponent =
                             vm.noteditable = false;
                             vm.sector_imgdata = '';
                             datosBack.detalle('temas', dtkey, false)
-                                .then(function (response) {
+                                .then(function (response: any) {
+
                                     vm.tema = response.data;
                                     vm.tema.cod_sector = Number(response.data.cod_sector)
                                     vm.tema.cod_tema = '';
@@ -213,7 +214,8 @@ const temasComponent =
                             vm.sector_imgdata = '';
 
                             datosBack.detalle('temas', dtkey, false)
-                                .then(function (response) {
+                                .then(function (response: any) {
+
                                     vm.tema = response.data;
                                     vm.tema.cod_sector = Number(response.data.cod_sector)
 
@@ -222,7 +224,7 @@ const temasComponent =
                                     vm.tema.img_tema = "";
                                     vm.tema.img_hash = btoa(JSON.stringify(dtkey));
                                     datosBack.getData('temasimgs/' + btoa(JSON.stringify(dtkey)) + "/" + vm.tema.img_hash, true, false, false)
-                                        .then(function (response) {
+                                        .then(function (response: any) {
                                             if (response.img_tema) {
                                                 vm.tema.img_tema = response.img_tema;
                                             }
@@ -247,7 +249,7 @@ const temasComponent =
 
                 vm.sector_imgdata = "";
                 if (!cod_sector) return;
-                
+
                 datosBack.getData('displaysucesos/sectordetalle/' + btoa(cod_sector), true, true).then(function (response: any) {
                     if (response.sectores) {
                         vm.sector = response;
@@ -267,7 +269,8 @@ const temasComponent =
                 //                vm.sector_imgiconos = [];
                 if (dtkey !== '') {
                     datosBack.detalle('temas', dtkey, false)
-                        .then(function (response) {
+                        .then(function (response: any) {
+
                             vm.tema_dt = response.data;
                             vm.tema_dt.cod_sector = Number(response.data.cod_sector)
                             vm.tema_dt.tipo_habilitaciones = response.data.tipo_habilitaciones;
@@ -275,7 +278,7 @@ const temasComponent =
                             vm.tema_dt.img_hash = btoa(JSON.stringify(dtkey));
                             vm.tema_dt.img_tema = "";
                             datosBack.getData('temasimgs/' + btoa(JSON.stringify(dtkey)) + "/" + vm.tema_dt.img_hash, true, false, false)
-                                .then(function (response) {
+                                .then(function (response: any) {
                                     if (response.img_tema) {
                                         vm.tema_dt.img_tema = response.img_tema;
                                     }
@@ -299,10 +302,10 @@ const temasComponent =
 
                 if (dtkey !== '') {
                     datosBack.detalle('temas', dtkey, false)
-                        .then(function (response) {
+                        .then(function (response: any) {
 
                             datosBack.getData('displaysucesos/sectortemasdetalle/' + btoa(response.data.cod_sector), true, true)
-                                .then(function (response) {
+                                .then(function (response: any) {
                                     vm.estados_temas_actuales = response.estados_temas_actuales;
                                     vm.sector_imgiconos = [];
                                     angular.forEach(response.estados_temas_actuales, function (tema_detalle: any, index: any) {
@@ -342,7 +345,7 @@ const temasComponent =
                 }
             };
 
-            vm.temaPopUp = (cod_tema) => {
+            vm.temaPopUp = (cod_tema: string) => {
                 console.log('cod_tema', cod_tema);
             }
 
@@ -362,14 +365,14 @@ const temasComponent =
 
             // delete record
             vm.confirmDelete = function () {
-                datosBack.delete('temas', vm.grilla.getLastSelected()).then(function (response) {
+                datosBack.delete('temas', vm.grilla.getLastSelected()).then(function (response: any) {
                     vm.grilla.fillGrid();
-                }).catch(function (data) { });
+                }).catch(function (data: any) { });
             };
             vm.confirmDeleteNoReg = function () {
-                datosBack.delete('temasnr', vm.grillaNR.getLastSelected()).then(function (response) {
+                datosBack.delete('temasnr', vm.grillaNR.getLastSelected()).then(function (response: any) {
                     vm.grillaNR.fillGrid();
-                }).catch(function (data) { });
+                }).catch(function (data: any) { });
             };
 
             vm.sendCommand = function (msg: any) {
@@ -387,10 +390,11 @@ const temasComponent =
                     .catch(function () { });
             };
 
-            vm.onChangeTema = (tema) => {
+            vm.onChangeTema = (tema: string) => {
                 let dtkey = [[tema]];
                 datosBack.detalle('temas', dtkey, false)
-                    .then(function (response) {
+                    .then(function (response: any) {
+
                         const temafull = response.data;
                         vm.valor_omision = (temafull.json_parametros.valor_omision) ? temafull.json_parametros.valor_omision : "";
                         vm.val_NO = (temafull.json_parametros.val_NO) ? temafull.json_parametros.val_NO : "";
@@ -399,7 +403,7 @@ const temasComponent =
                     });
             }
 
-            vm.onChangeIconData = (data) => {
+            vm.onChangeIconData = (data: any) => {
                 var tmpData: any = {};
                 angular.copy(data, tmpData);
 
@@ -426,7 +430,7 @@ const temasComponent =
                 };
 
             }
-            vm.onMoveIcon = (event) => {
+            vm.onMoveIcon = (event: any) => {
                 vm.tema.json_posicion_img.left = event.left;
                 vm.tema.json_posicion_img.top = event.top;
                 vm.frmTemas.$setDirty();
