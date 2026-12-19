@@ -37,8 +37,8 @@ class EventAsync485AreaTask implements Task
         $kernel = app()->make(\Illuminate\Contracts\Console\Kernel::class);
         $kernel->bootstrap();
         $status = 0;
-
-        $evento = json_decode($this->buffline, true);
+        $cleanJsonStr = preg_replace('/[\x00-\x1F]/', '', $this->buffline);
+        $evento = json_decode($cleanJsonStr, true);
         $post = "";
         if ($evento != null) {
             //            $origin = (isset($evento['origin'])) ? $evento['origin'] : "";

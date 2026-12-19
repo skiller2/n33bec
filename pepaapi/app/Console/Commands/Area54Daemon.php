@@ -58,14 +58,14 @@ class Area54Daemon extends Command
      *
      * @return void
      */
-    protected $temp_dir = "";
-    protected $base_topic;
+    protected string $temp_dir = "";
+    protected string $base_topic;
     private $poolEvents;
     private $pipes;
     private $config = array();
     private $process = array();
     private $confighash;
-    private $tema_local;
+    private string $tema_local;
     private $command;
     private $proc;
 
@@ -73,7 +73,7 @@ class Area54Daemon extends Command
     protected $daemon_conf_ver = "";
     const confVersion = "daemon_conf_ver";
     const config_tag = "iolast_";
-    protected function printDebugInfo($text, $status = "info")
+    protected function printDebugInfo(string $text, $status = "info")
     {
         if ($this->option('debug')) {
             Log::channel(self::logFileName)->info($text, array());
@@ -97,7 +97,7 @@ class Area54Daemon extends Command
     }
 
 
-    public function rs485areaproc($watch_id, $config)
+    public function rs485areaproc($watch_id, array $config)
     {
         $command = $config['command'];
         $pi = pathinfo($command);
@@ -349,7 +349,7 @@ class Area54Daemon extends Command
                                         }
                                         if ($notifica) {
                                             $context = array(
-                                                'msgtext' => __("Comando enviado :SUBCOMMAND", ['SUBCOMMAND' => $subcommand]),
+                                                'msgtext' => __("Comando enviado :SUBCOMMAND en :TEMA", ['SUBCOMMAND' => $subcommand, 'TEMA'=> $tema_base]),
                                                 'cod_tema' => "",
                                                 'cod_daemon' => $cod_daemon,
                                                 //'command' => 'start'

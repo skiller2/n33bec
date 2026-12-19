@@ -28,7 +28,7 @@ class Temas extends Controller
 {
     const config_tag = "iolast_";
 
-    public static function getAbility($metodo)
+    public static function getAbility(string $metodo)
     {
         switch ($metodo) {
             case "index":
@@ -158,7 +158,7 @@ class Temas extends Controller
         return $query->orderBy($tablaOrden . $fieldName, $order)->paginate($pageSize);
     }
 
-    private static function getTablaNR($campo)
+    private static function getTablaNR(string $campo)
     {
         $tabla = "";
         switch ($campo) {
@@ -169,7 +169,7 @@ class Temas extends Controller
         return $tabla;
     }
 
-    private static function getTabla($campo)
+    private static function getTabla(string $campo)
     {
         $tabla = "";
         switch ($campo) {
@@ -295,7 +295,7 @@ class Temas extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param  string  $cod_tema
      * @return Response
      */
     public function detalle(string $cod_tema)
@@ -424,7 +424,7 @@ class Temas extends Controller
     }
 
 
-    public function setSubtemas($json_parametros)
+    public function setSubtemas(string $json_parametros)
     {
         $subtemas = array();
         $vatemas = ConfigParametro::getTemas();
@@ -439,7 +439,6 @@ class Temas extends Controller
      * Update the specified resource in storage.
      *
      * @param  Request  $request
-     * @param  int  $id
      * @return Response
      */
     public function update(Request $request)
@@ -528,10 +527,10 @@ class Temas extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param  string  $clave
      * @return Response
      */
-    public function delete($clave)
+    public function delete(string $clave)
     {
         $clave = json_decode(base64_decode($clave), true);
         $cod_tema = $clave[0][0];
